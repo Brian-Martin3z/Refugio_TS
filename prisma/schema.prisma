@@ -1,13 +1,56 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+
+}
+
+model Animal {
+  id          Int       @id @default(autoincrement())
+  name        String
+  species     String
+  breed       String?
+  age         Int
+  gender      String
+  description String
+  imageUrl    String
+  status      String    @default("available")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  adoptions   Adoption[]
+}
+
+model Adoption {
+  id          Int       @id @default(autoincrement())
+  animalId    Int
+  animal      Animal    @relation(fields: [animalId], references: [id])
+  fullName    String
+  email       String
+  phone       String
+  address     String
+  message     String?
+  status      String    @default("pending")
+  createdAt   DateTime  @default(now())
+}
+
+model Donation {
+  id          Int       @id @default(autoincrement())
+  fullName    String
+  email       String
+  amount      Float
+  currency    String    @default("MXN")
+  message     String?
+  anonymous   Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+}
+
+model ShelterStats {
+  id              Int   @id @default(autoincrement())
+  animalsRescued  Int   @default(0)
+  animalsAdopted  Int   @default(0)
+  activeDonors    Int   @default(0)
+  yearsActive     Int   @default(0)
 }
